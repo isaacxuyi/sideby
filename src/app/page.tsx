@@ -2,6 +2,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import HeroBackground from "@/components/HeroBackground";
+import FloatingChips from "@/components/FloatingChips";
 import ActiveUsersBadge from "@/components/ActiveUsersBadge";
 import styles from "./page.module.css";
 
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <HeroBackground />
+      <FloatingChips />
 
       <section className={styles.hero}>
         <Nav variant="home" />

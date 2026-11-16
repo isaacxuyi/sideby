@@ -14,26 +14,33 @@
   object-fit: cover;
   z-index: -2;
   opacity: 0;
-  transition: opacity 0.8s ease;
+  /* Slow, soft crossfade between clips. Keep in sync with FADE_MS in the TSX. */
+  transition: opacity 2.2s ease-in-out;
+  pointer-events: none;
 }
 
-.bgVideoReady {
-  opacity: 0.85;
+.bgVideoActive {
+  opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgVideo {
+    transition: opacity 0.8s ease;
+  }
 }
 
 .siteScrim {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-      to top,
-      rgba(11, 8, 6, 0.92) 0%,
-      rgba(11, 8, 6, 0.35) 45%,
-      rgba(11, 8, 6, 0.5) 100%
+  /* Middle ground: footage stays vivid, but there's enough shade behind the
+     nav (top), headline (left) and footer (bottom) for white text. */
+  background: linear-gradient(to bottom, rgba(14, 9, 5, 0.4) 0%, rgba(14, 9, 5, 0) 20%),
+    linear-gradient(
+      to right,
+      rgba(14, 9, 5, 0.55) 0%,
+      rgba(14, 9, 5, 0.25) 55%,
+      rgba(14, 9, 5, 0.12) 100%
     ),
-    radial-gradient(
-      ellipse 60% 65% at 50% 30%,
-      rgba(30, 16, 8, 0.05),
-      rgba(11, 8, 6, 0.7) 85%
-    );
+    linear-gradient(to top, rgba(14, 9, 5, 0.55) 0%, rgba(14, 9, 5, 0) 38%);
 }

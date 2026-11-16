@@ -32,6 +32,7 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 
 .heroCta {
@@ -84,8 +85,9 @@
 .heroCta p {
   font-size: 14px;
   line-height: 1.6;
-  color: #eae3d8;
-  opacity: 0.85;
+  color: #fff;
+  opacity: 0.95;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 900px) {
