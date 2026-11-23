@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <main className={styles.container}>
         <h1>Privacy Policy</h1>
         <div className={styles.updated}>
-          Last Updated: October 7, 2026 &nbsp;·&nbsp; Effective Date: October 7, 2026
+          Last Updated: November 15, 2026 &nbsp;·&nbsp; Effective Date: November 10, 2026
         </div>
 
         <p>
@@ -34,44 +34,54 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Profile &amp; Identity Data:</strong> Name, email
-            address, profile photo, and authentication details (we utilize
-            secure hashing and never store or request plain-text passwords).
+            address, phone number (used to verify your sign-in), profile
+            photo, and authentication details (we use secure hashing and
+            never store or request plain-text passwords). If you sign in with
+            Google or Apple, we receive your name, email address, and profile
+            photo from that account. Photos you choose to upload (from your
+            camera or gallery) are stored as part of your profile or posts.
           </li>
           <li>
-            <strong>Financial &amp; Transactional Data:</strong> We collect
-            transaction history for your closed-loop utility wallet (capped
-            at $2,000.00 USD). Actual payment processing is handled securely
-            by independent third-party gateways (e.g., Paystack, Stripe),
-            meaning Sideby does not store your raw credit card numbers or
-            bank credentials.
+            <strong>Credits &amp; Purchase Data:</strong> We record your
+            purchases of Sideby Credits and how you spend them on Sideby fees
+            (creating or joining a split, boosts, pool fees). Purchases are
+            processed by Google Play or the Apple App Store, and Sideby does
+            not receive your card or bank details. Sideby does not process
+            payments between members; members settle costs with each other
+            outside the app.
           </li>
           <li>
-            <strong>Location Data (District-Level):</strong> To facilitate
-            nearby cost-splitting, we collect location data. However, to
-            protect your privacy and physical safety, Sideby aggregates and
-            displays this as broad regional or district-level zones (e.g.,
-            Kubwa, Manassas) rather than broadcasting precise live GPS
-            pinpoints to other users.
+            <strong>Location Data:</strong> With your permission, we access
+            your device&rsquo;s precise (GPS-level) location while you use the
+            app, to work out your district and match you with nearby
+            activities. Other members see only a broad district-level zone
+            (e.g., Kubwa, Lugbe), never a precise location. We do not collect
+            your location while the app is closed or running in the
+            background. We store only your district to send you nearby
+            alerts, and we discard your exact coordinates once your district
+            has been worked out. You can turn off location permission in your
+            device settings at any time. If you decline, you can choose your
+            district manually in the app and you will still receive nearby
+            alerts for that district. We store the district you choose in the
+            same way as one worked out from your location. Nearby alerts are
+            sent as push notifications, so you also need to allow
+            notifications on your device.
           </li>
           <li>
-            <strong>Communications &amp; Metadata:</strong> We collect chat
-            logs, match history, and platform interaction metadata.
+            <strong>Content &amp; Communications:</strong> Your posts, splits,
+            chat messages, voice notes you record and send in chat (we ask for
+            microphone permission only when you record one), match history,
+            and platform interaction metadata. Voice notes are stored in a
+            private storage bucket and can be played only by the members of
+            that chat. They are not end-to-end encrypted. Sideby staff with
+            authorised access can open them to review a reported chat.
           </li>
           <li>
-            <strong>Usage &amp; Analytics Data (Firebase Analytics,
-            optional):</strong> If you opt in, we use Google&rsquo;s
-            Firebase Analytics to collect basic app-usage information, such
-            as the screens you view, when you sign up or log in (and by
-            which method), and key actions like creating a split, requesting
-            to join a split, posting in a community forum, or completing
-            onboarding. These events carry coarse details only (for example,
-            a category or number of seats) and never your name, email
-            address, free-text content, or exact location. Events are linked
-            to your Sideby account ID. Firebase Analytics also automatically
-            collects technical information such as device model, operating
-            system, app version, and an app-instance identifier, and may
-            infer your approximate region from your IP address. See Section
-            5 for how to control this.
+            <strong>Device, Notification &amp; Usage Data:</strong> Device and
+            app identifiers and push notification tokens, used to deliver
+            notifications through Firebase Cloud Messaging, and app usage
+            analytics (such as screens viewed and features used) collected
+            through Firebase Analytics to understand and improve Sideby.
           </li>
         </ul>
 
@@ -80,8 +90,8 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Service Delivery:</strong> To connect you with nearby
-            users, facilitate cost-splitting matches, and manage your
-            utility wallet.
+            users, facilitate cost-splitting matches, and manage your Sideby
+            Balance and fee purchases.
           </li>
           <li>
             <strong>Automated Trust Metrics:</strong> We analyze platform
@@ -97,15 +107,14 @@ export default function PrivacyPage() {
             user credentials.
           </li>
           <li>
-            <strong>Product Improvement (with your consent):</strong> If you
-            opt in to analytics, we use it to fix bugs and understand which
-            features people use. We do not use analytics data for
-            advertising.
+            <strong>Legal Compliance:</strong> To comply with applicable
+            laws, respond to legal requests, and protect the rights of Sideby
+            and our users.
           </li>
           <li>
-            <strong>Legal Compliance:</strong> To comply with applicable
-            laws, respond to legal requests, and protect the rights of
-            Sideby and our users.
+            <strong>Moderation &amp; Safety:</strong> We use automated tools,
+            including AI-based moderation services, and human review to
+            detect content and behavior that violate our Community Standards.
           </li>
         </ul>
 
@@ -119,13 +128,15 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Third-Party Service Providers:</strong> We share
-            necessary data with authorized vendors, such as payment
-            processors (Paystack/Stripe), cloud hosting infrastructure
-            (e.g., Supabase), and, if you opt in, Google (Firebase
-            Analytics) for usage analytics. These vendors are bound by
-            strict data processing agreements. Data processed by these
-            providers may be stored on servers outside Nigeria, including in
-            the United States.
+            necessary data with vendors that help us run Sideby: Google Play
+            and the Apple App Store (billing), Google Sign-In and Firebase
+            (sign-in, push notifications, and analytics), Apple (Sign in with
+            Apple, where available), Supabase (hosting and database), and
+            OpenAI (automated content moderation; text you post may be sent to
+            this service for safety screening, and we ask for your explicit
+            permission when you create your account). These providers process
+            data only to provide their services to us and are bound by data
+            processing agreements.
           </li>
           <li>
             <strong>Law Enforcement &amp; Safety Bodies:</strong> In cases
@@ -142,49 +153,68 @@ export default function PrivacyPage() {
         <p>
           Sideby implements industry-standard administrative, technical, and
           physical security measures to protect your personal information. We
-          retain your data only for as long as your account is active or as
-          needed to provide you the Services, resolve disputes, and comply
-          with legal obligations. Financial transaction records may be kept
-          longer as required by tax and accounting laws.
+          keep your data only as long as needed for the purposes described in
+          this Policy.
         </p>
 
-        <h2>5. Analytics Choices &amp; Your Controls</h2>
+        <p>
+          <strong>When you delete your account:</strong> We remove your
+          profile, posts, splits, messages, voice notes you sent, and location
+          data from our live systems immediately. Posts you delete earlier are
+          hidden from other members at once and permanently deleted after 30
+          days. Your side of conversations with other members is deleted; the
+          other member&rsquo;s copy of the conversation is kept with your name
+          removed. Copies in our backups are cleared within 30 days.
+        </p>
+
+        <p>
+          <strong>What we keep after deletion:</strong> We keep a limited set
+          of records where the law requires it or where it is needed to
+          protect safety, and only for the periods listed:
+        </p>
 
         <ul>
           <li>
-            <strong>Analytics is off by default:</strong> Firebase Analytics
-            collects nothing unless you accept it in the prompt shown in the
-            app.
+            Traffic data and subscriber information (such as your account
+            identity details and login or connection logs, but not the content
+            of your messages): 2 years, as required by Nigerian cybercrime
+            law.
           </li>
           <li>
-            <strong>Change your mind any time:</strong> Go to Security &amp;
-            Privacy &rarr; Data sharing in the app. Turning it off stops
-            collection and resets the app&rsquo;s analytics data and
-            identifier on your device.
+            Credit purchase, order, and refund records: 6 years, for tax and
+            accounting law and to process refunds.
           </li>
           <li>
-            <strong>Cookies on the website:</strong> We use essential cookies
-            to keep you signed in and secure. Optional cookies are only used
-            if you choose &ldquo;Accept all&rdquo; in the cookie banner. Your
-            choice is stored on your device and you can clear it in your
-            browser settings to be asked again.
+            Fraud, ban, and abuse records, including a protected identifier
+            used to stop banned accounts from returning: 2 years after your
+            account is closed.
+          </li>
+          <li>Security incident and data breach records: 2 years.</li>
+          <li>
+            Child safety reports and related evidence: for as long as the law
+            requires.
           </li>
           <li>
-            <strong>No ads, no sale:</strong> Sideby does not run
-            advertising trackers and does not sell analytics data.
-          </li>
-          <li>
-            <strong>Download or delete your data:</strong> In Security &amp;
-            Privacy you can download a copy of your data or permanently
-            delete your account. You can also delete your account from the
-            web without the app at{" "}
-            <Link href="/delete-account">sideby.org/delete-account</Link>.
-            Some financial transaction records may be retained as described
-            in Section 4.
+            Records connected to an open report, investigation, or legal
+            request: until it is resolved.
           </li>
         </ul>
 
-        <h2>6. Global Privacy Rights &amp; Jurisdictional Protections</h2>
+        <p>
+          Retained records are used only for these purposes, are
+          access-restricted, and are deleted when their period ends.
+        </p>
+
+        <p>
+          <strong>International Transfers:</strong> Sideby is based in
+          Nigeria, but some of our service providers, including cloud hosting,
+          notification, and moderation services, process data on servers
+          outside Nigeria. Where we transfer personal data outside Nigeria, we
+          do so only to providers that apply appropriate safeguards and in
+          line with applicable data protection law.
+        </p>
+
+        <h2>5. Global Privacy Rights &amp; Jurisdictional Protections</h2>
 
         <p>
           Depending on your region, you possess specific rights regarding your
@@ -193,10 +223,10 @@ export default function PrivacyPage() {
 
         <ul>
           <li>
-            <strong>Nigerian Users (NDPR):</strong> You have the right to
-            access, rectify, or erase your personal data, restrict
-            processing, and object to data use under the Nigerian Data
-            Protection Regulations.
+            <strong>Nigerian Users (NDPA):</strong> You have the right to
+            access, rectify, or erase your personal data, restrict processing,
+            and object to data use under the Nigeria Data Protection Act 2023
+            and related regulations.
           </li>
           <li>
             <strong>EU &amp; UK Users (GDPR):</strong> You have the right to
@@ -214,7 +244,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
 
-        <h2>7. Children&rsquo;s Privacy</h2>
+        <h2>6. Children&rsquo;s Privacy</h2>
 
         <p>
           Sideby is strictly intended for individuals 18 years of age or
@@ -224,18 +254,17 @@ export default function PrivacyPage() {
           exploitation matters to relevant bodies (e.g., NCMEC) as required.
         </p>
 
-        <h2>8. Third-Party Links &amp; External Scams</h2>
+        <h2>7. Third-Party Links &amp; External Scams</h2>
 
         <p>
           In accordance with our Community Standards on anti-phishing, Sideby
           is not responsible for the privacy practices of external websites.
-          If you click a malicious external link or unauthorized third-party
-          payment gateway shared by another user, your data falls outside
-          Sideby&rsquo;s protection. We actively ban accounts that share such
-          links.
+          If you click a malicious link or fake payment page shared by another
+          user, your data falls outside Sideby&rsquo;s protection. We actively
+          ban accounts that share such links.
         </p>
 
-        <h2>9. Changes to This Privacy Policy</h2>
+        <h2>8. Changes to This Privacy Policy</h2>
 
         <p>
           We may update this Privacy Policy from time to time. We will notify
@@ -244,12 +273,29 @@ export default function PrivacyPage() {
           after changes implies acceptance.
         </p>
 
+        <h2>9. Account Deletion &amp; Data Requests</h2>
+
+        <p>
+          You can delete your account and associated data in the app at
+          Settings &gt; Security &amp; Privacy &gt; Delete Account. You can
+          also request deletion without the app at{" "}
+          <Link href="/delete-account">sideby.org/delete-account</Link> or by
+          emailing privacy@sideby.org. Section 4 explains what we keep after
+          deletion and for how long.
+        </p>
+
         <h2>10. Contact Us</h2>
 
         <p>
-          For privacy questions or to exercise your rights, email
-          support@sideby.org.
+          Sideby is provided by Sideby Digital Innovation Limited, a company
+          registered in Nigeria.
         </p>
+
+        <div className={styles.contactBlock}>
+          <p>Privacy and data protection requests: privacy@sideby.org</p>
+          <p>Questions about the app: support@sideby.org</p>
+          <p>Child safety reports: childsafety@sideby.org</p>
+        </div>
       </main>
 
       <Footer />
