@@ -1,17 +1,24 @@
 .bokehCanvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  /* Size to the *large* viewport so the background never jumps or shows a
+     gap when the mobile browser bar collapses/expands while scrolling. */
+  height: 100lvh;
   z-index: -3;
 }
 
 .bgVideo {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100lvh;
   object-fit: cover;
+  object-position: center;
   z-index: -2;
   opacity: 0;
   /* Slow, soft crossfade between clips. Keep in sync with FADE_MS in the TSX. */
@@ -31,7 +38,11 @@
 
 .siteScrim {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   /* Middle ground: footage stays vivid, but there's enough shade behind the
      nav (top), headline (left) and footer (bottom) for white text. */
@@ -43,4 +54,22 @@
       rgba(14, 9, 5, 0.12) 100%
     ),
     linear-gradient(to top, rgba(14, 9, 5, 0.55) 0%, rgba(14, 9, 5, 0) 38%);
+}
+
+/* Portrait phones: the copy stacks at the bottom across the full width, so
+   shade top (nav) and bottom (headline + CTA) instead of left-to-right. */
+@media (max-width: 900px) {
+  .bgVideoActive {
+    opacity: 1;
+  }
+
+  .siteScrim {
+    background: linear-gradient(to bottom, rgba(14, 9, 5, 0.5) 0%, rgba(14, 9, 5, 0) 22%),
+      linear-gradient(
+        to top,
+        rgba(14, 9, 5, 0.85) 0%,
+        rgba(14, 9, 5, 0.6) 35%,
+        rgba(14, 9, 5, 0) 62%
+      );
+  }
 }

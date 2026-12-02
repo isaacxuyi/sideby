@@ -1,6 +1,9 @@
 .hero {
   position: relative;
   min-height: 100vh;
+  /* Visible area on phones (excludes the browser bars) so the CTA isn't
+     pushed below the fold. */
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
@@ -91,21 +94,40 @@
 }
 
 @media (max-width: 900px) {
+  /* Pin the copy to the bottom so the footage + chips own the top half,
+     like the desktop composition, and the text sits on the darker scrim. */
   .heroBody {
-    padding: 0 24px;
+    padding: 0 20px;
+    align-items: flex-end;
   }
 
   .heroGrid {
     flex-direction: column;
     align-items: flex-start;
-    gap: 36px;
-    padding-top: 20px;
-    padding-bottom: 48px;
+    gap: 24px;
+    padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(36px, 10.5vw, 52px);
   }
 
   .heroCta {
     align-items: flex-start;
     text-align: left;
     width: 100%;
+    gap: 14px;
+  }
+
+  .heroCta p {
+    max-width: 34ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .startBtn {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
   }
 }
