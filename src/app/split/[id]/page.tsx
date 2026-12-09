@@ -22,6 +22,12 @@ type SplitPreview = {
 };
 
 const getSplit = cache(async (id: string): Promise<SplitPreview | null> => {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  ) {
+    return null;
+  }
   const supabase = await createClient();
   const { data } = await supabase
     .from("split_share_preview")

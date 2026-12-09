@@ -3,7 +3,6 @@
   z-index: 4;
 }
 
-/* Smooth transition from the dark video hero onto the warm cream canvas */
 .heroBridge {
   height: 140px;
   background: linear-gradient(
@@ -23,7 +22,7 @@
 }
 
 .inner {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -209,7 +208,7 @@
 .bentoSection {
   background: var(--cream);
   color: #120f0c;
-  padding: 24px 48px 96px;
+  padding: 20px 48px 88px;
 }
 
 .bentoHeader {
@@ -321,125 +320,259 @@
   display: block;
 }
 
-/* ---- Band 3: Blog & Google Play Strip (dark band before footer) ---- */
-.journalSection {
-  background: #100c09;
-  color: #fff;
-  padding: 84px 48px 56px;
+/* ---- Band 3: Parloa-inspired Editorial Journal Carousel (on Cream) ---- */
+.journalCarouselSection {
+  background: #ffffff;
+  color: #120f0c;
+  padding: 84px 48px 92px;
+  border-top: 1px solid rgba(18, 15, 12, 0.07);
 }
 
-.journalTop {
+.journalHeaderRow {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
   flex-wrap: wrap;
 }
 
-.journalEyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--amber-3);
-  margin-bottom: 10px;
-}
-
-.journalTitle {
-  font-size: clamp(28px, 3.6vw, 40px);
+.journalTitleDark {
+  font-size: clamp(32px, 4.2vw, 48px);
   font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: #120f0c;
+  max-width: 560px;
 }
 
-.journalAllLink {
-  font-size: 14px;
-  font-weight: 700;
-  color: #a7e46b;
+.carouselControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.circleBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(18, 15, 12, 0.14);
+  color: #120f0c;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.circleBtn:hover {
+  transform: translateY(-1px);
+  border-color: #120f0c;
+}
+
+.journalAllPill {
   padding: 10px 18px;
   border-radius: 100px;
-  border: 1px solid rgba(167, 228, 107, 0.35);
-  transition: background 0.15s;
+  background: #120f0c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: 4px;
 }
 
-.journalAllLink:hover {
-  background: rgba(167, 228, 107, 0.1);
+.carouselTrack {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  scrollbar-width: none;
 }
 
-.journalGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 48px;
+.carouselTrack::-webkit-scrollbar {
+  display: none;
 }
 
-.journalCard {
-  background: #17120e;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 20px;
-  padding: 26px;
+.editorialCard {
+  position: relative;
+  flex: 0 0 280px;
+  aspect-ratio: 3 / 4.15;
+  border-radius: 18px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: #14110e;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.15s, transform 0.15s;
+  justify-content: space-between;
+  color: #fff;
+  box-shadow: 0 18px 36px rgba(18, 15, 12, 0.12);
 }
 
-.journalCard:hover {
-  border-color: rgba(224, 139, 56, 0.45);
-  transform: translateY(-2px);
+.editorialBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.journalMeta {
+.editorialCard:hover .editorialBg {
+  transform: scale(1.05);
+}
+
+.editorialScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 8, 6, 0.72) 0%,
+    rgba(11, 8, 6, 0.18) 46%,
+    rgba(11, 8, 6, 0.88) 100%
+  );
+}
+
+.editorialTop,
+.editorialBottom {
+  position: relative;
+  z-index: 2;
+}
+
+.editorialQuote {
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.94);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.editorialBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editorialTag {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.editorialCardTitle {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.editorialMeta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---- Band 4: Garcy-inspired Split Store Showcase (dark band before Footer) ---- */
+.storeSection {
+  background: #0b0806;
+  color: #fff;
+  padding: 76px 48px 56px;
+}
+
+.storeSplit {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.storePhotoCard {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 360px;
+  background: #14110e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.storePhotoCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.storePhotoBadge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: rgba(18, 15, 12, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
 }
 
-.journalCard h3 {
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+.storeRightStack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.journalCard p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.72);
+.storeInfoCard {
+  background: #14110e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 26px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
   flex: 1;
 }
 
-.journalRead {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--amber-3);
+.storeSpecGrid {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  row-gap: 6px;
+  column-gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.storeBanner {
-  background: linear-gradient(125deg, #1b140f 0%, #102016 100%);
-  border: 1px solid rgba(167, 228, 107, 0.25);
-  border-radius: 24px;
-  padding: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  flex-wrap: wrap;
+.specK {
+  color: rgba(255, 255, 255, 0.45);
 }
 
-.storeBanner h3 {
-  font-size: clamp(22px, 2.8vw, 30px);
+.specV {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.storeInfoCard h3 {
+  font-size: clamp(24px, 2.8vw, 32px);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin-bottom: 8px;
 }
 
-.storeBanner p {
+.storeInfoCard p {
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.76);
-  max-width: 520px;
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .storeActions {
@@ -451,9 +584,9 @@
 .playBtn {
   background: #a7e46b;
   color: #0b0806;
-  padding: 14px 24px;
+  padding: 13px 22px;
   border-radius: 100px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   transition: transform 0.15s;
 }
@@ -466,16 +599,42 @@
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff;
-  padding: 14px 24px;
+  padding: 13px 22px;
   border-radius: 100px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
 }
 
+.storeMarkCard {
+  background: #14110e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.storeMarkLogo {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.storeMarkTag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
 @media (max-width: 960px) {
-  .timelineGrid {
+  .timelineGrid,
+  .storeSplit {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .bentoGrid {
@@ -490,7 +649,8 @@
 @media (max-width: 680px) {
   .timelineSection,
   .bentoSection,
-  .journalSection {
+  .journalCarouselSection,
+  .storeSection {
     padding-left: 20px;
     padding-right: 20px;
   }
@@ -508,11 +668,12 @@
     grid-template-columns: 1fr;
   }
 
-  .journalGrid {
-    grid-template-columns: 1fr;
+  .editorialCard {
+    flex: 0 0 245px;
   }
 
-  .storeBanner {
-    padding: 26px 22px;
+  .storeInfoCard,
+  .storeMarkCard {
+    padding: 22px 20px;
   }
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import type { BlogPostMeta } from "@/lib/blog";
 import { IOS_WAITLIST_PATH, PLAY_STORE_URL } from "@/lib/links";
 import styles from "./HomeSections.module.css";
@@ -26,8 +27,8 @@ const MOMENTS: Moment[] = [
     title: "Morning ride, split two ways.",
     body: "Someone three blocks away is catching the same early flight. Pair up before calling the cab and pay half the terminal fare.",
     savingLabel: "Avg. 50% saved vs. solo ride",
-    image: "/images/sideby-prism-banner.jpg",
-    imageAlt: "Sideby brand visual — smiling together",
+    image: "/images/editorial/transit-blur.jpg",
+    imageAlt: "Morning commuters moving in warm transit light",
     caption: "06:15 · Matched nearby",
   },
   {
@@ -48,8 +49,8 @@ const MOMENTS: Moment[] = [
     title: "Court booked. Crew ready.",
     body: "Padel courts, cooking classes, and festival bundles cost the same for four as for one. Post your time slot and let nearby people jump in.",
     savingLabel: "Up to 75% off fixed bookings",
-    image: "/images/app-configurator.png",
-    imageAlt: "Sideby Split Configurator screen",
+    image: "/images/editorial/festival-crowd.jpg",
+    imageAlt: "Vibrant festival and concert crowd in motion",
     caption: "18:30 · Custom split rules",
   },
   {
@@ -59,8 +60,8 @@ const MOMENTS: Moment[] = [
     title: "Not every split is about money.",
     body: "Toggle non-monetary mode for running clubs, museum walks, or spontaneous nights out—find people who actually want the same plan.",
     savingLabel: "Moneyless · pure company",
-    image: "/images/app-pool.png",
-    imageAlt: "Sideby Non-Monetary Pool screen",
+    image: "/images/editorial/cafe-drinks.jpg",
+    imageAlt: "Evening street cafe drinks in motion",
     caption: "21:00 · Just sharing",
   },
 ];
@@ -155,61 +156,90 @@ const BENTO_ITEMS: BentoItem[] = [
 export default function HomeSections({ posts }: { posts: BlogPostMeta[] }) {
   const [activeMoment, setActiveMoment] = useState(0);
   const [activeTile, setActiveTile] = useState(0);
+  const journalTrackRef = useRef<HTMLDivElement>(null);
 
   const moment = MOMENTS[activeMoment];
+
+  function scrollJournal(direction: -1 | 1) {
+    if (!journalTrackRef.current) return;
+    journalTrackRef.current.scrollBy({
+      left: direction * 300,
+      behavior: "smooth",
+    });
+  }
 
   return (
     <div className={styles.sectionsRoot}>
       <div className={styles.heroBridge} aria-hidden="true" />
 
-      {/* Band 1: Interactive Day Timeline */}
+      {/* Band 1: Interactive Day Timeline with Motion */}
       <section className={styles.timelineSection} aria-label="A day on Sideby">
         <div className={styles.inner}>
-          <p className={styles.eyebrow}>A DAY ON SIDEBY</p>
-          <h2 className={styles.sectionHeading}>
-            Watch everyday plans split themselves.
-          </h2>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className={styles.eyebrow}>A DAY ON SIDEBY</p>
+            <h2 className={styles.sectionHeading}>
+              Watch everyday plans split themselves.
+            </h2>
+          </motion.div>
 
-          <div className={styles.timelineGrid}>
-            <div>
-              <div className={styles.timeRow}>
-                <span className={styles.timeBig}>{moment.time}</span>
-                <span className={styles.stepCounter}>
-                  {String(activeMoment + 1).padStart(2, "0")} /{" "}
-                  {String(MOMENTS.length).padStart(2, "0")}
-                </span>
-              </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={moment.time}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className={styles.timelineGrid}
+            >
+              <div>
+                <div className={styles.timeRow}>
+                  <span className={styles.timeBig}>{moment.time}</span>
+                  <span className={styles.stepCounter}>
+                    {String(activeMoment + 1).padStart(2, "0")} /{" "}
+                    {String(MOMENTS.length).padStart(2, "0")}
+                  </span>
+                </div>
 
-              <span
-                className={styles.momentBadge}
-                style={{ background: moment.pillColor }}
-              >
-                {moment.time} · {moment.tag}
-              </span>
-
-              <h3 className={styles.momentTitle}>{moment.title}</h3>
-              <p className={styles.momentBody}>{moment.body}</p>
-              <span className={styles.momentMeta}>{moment.savingLabel}</span>
-            </div>
-
-            <div className={styles.mediaCard}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={moment.image}
-                alt={moment.imageAlt}
-                className={styles.mediaImg}
-              />
-              <div className={styles.mediaCaption}>
                 <span
-                  className={styles.mediaDot}
+                  className={styles.momentBadge}
                   style={{ background: moment.pillColor }}
-                />
-                {moment.caption}
-              </div>
-            </div>
-          </div>
+                >
+                  {moment.time} · {moment.tag}
+                </span>
 
-          <div className={styles.scrubber} role="tablist" aria-label="Day moments">
+                <h3 className={styles.momentTitle}>{moment.title}</h3>
+                <p className={styles.momentBody}>{moment.body}</p>
+                <span className={styles.momentMeta}>{moment.savingLabel}</span>
+              </div>
+
+              <div className={styles.mediaCard}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={moment.image}
+                  alt={moment.imageAlt}
+                  className={styles.mediaImg}
+                />
+                <div className={styles.mediaCaption}>
+                  <span
+                    className={styles.mediaDot}
+                    style={{ background: moment.pillColor }}
+                  />
+                  {moment.caption}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          <div
+            className={styles.scrubber}
+            role="tablist"
+            aria-label="Day moments"
+          >
             {MOMENTS.map((item, idx) => {
               const isActive = idx === activeMoment;
               return (
@@ -255,11 +285,20 @@ export default function HomeSections({ posts }: { posts: BlogPostMeta[] }) {
             {BENTO_ITEMS.map((item, idx) => {
               const isExpanded = idx === activeTile;
               return (
-                <button
+                <motion.button
+                  layout
                   key={item.num}
                   type="button"
                   onClick={() => setActiveTile(idx)}
                   aria-expanded={isExpanded}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: Math.min(idx * 0.04, 0.2),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className={`${styles.bentoTile} ${isExpanded ? styles.bentoTileActive : ""}`}
                   style={{ background: item.bg, color: item.fg }}
                 >
@@ -282,71 +321,162 @@ export default function HomeSections({ posts }: { posts: BlogPostMeta[] }) {
                       <img src={item.image} alt={item.imageAlt} />
                     </div>
                   )}
-                </button>
+                </motion.button>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Band 3: Blog Guides + Google Play CTA */}
-      <section className={styles.journalSection} aria-label="Sideby Journal and App">
-        <div className={styles.inner}>
-          {posts.length > 0 && (
-            <>
-              <div className={styles.journalTop}>
-                <div>
-                  <p className={styles.journalEyebrow}>SIDEBY JOURNAL</p>
-                  <h2 className={styles.journalTitle}>
-                    Smart guides to cost sharing.
-                  </h2>
-                </div>
-                <Link href="/blog" className={styles.journalAllLink}>
-                  View all guides →
+      {/* Band 3: Parloa-inspired Editorial Journal Carousel */}
+      {posts.length > 0 && (
+        <section
+          className={styles.journalCarouselSection}
+          aria-label="Sideby Journal"
+        >
+          <div className={styles.inner}>
+            <div className={styles.journalHeaderRow}>
+              <div>
+                <p className={styles.eyebrow}>SIDEBY JOURNAL</p>
+                <h2 className={styles.journalTitleDark}>
+                  Guides to splitting costs &amp; finding your crew.
+                </h2>
+              </div>
+
+              <div className={styles.carouselControls}>
+                <button
+                  type="button"
+                  aria-label="Previous articles"
+                  className={styles.circleBtn}
+                  onClick={() => scrollJournal(-1)}
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next articles"
+                  className={styles.circleBtn}
+                  onClick={() => scrollJournal(1)}
+                >
+                  →
+                </button>
+                <Link href="/blog" className={styles.journalAllPill}>
+                  All guides
                 </Link>
               </div>
-
-              <div className={styles.journalGrid}>
-                {posts.slice(0, 4).map((post) => (
-                  <Link
-                    key={post.slug}
-                    href={`/blog/${post.slug}`}
-                    className={styles.journalCard}
-                  >
-                    <span className={styles.journalMeta}>
-                      {post.primaryKeyword || "Guide"} ·{" "}
-                      {post.readingTimeMinutes} min read
-                    </span>
-                    <h3>{post.title}</h3>
-                    <p>{post.metaDescription}</p>
-                    <span className={styles.journalRead}>Read guide →</span>
-                  </Link>
-                ))}
-              </div>
-            </>
-          )}
-
-          <div className={styles.storeBanner}>
-            <div>
-              <h3>Sideby is live on Google Play.</h3>
-              <p>
-                Download the Android app to browse nearby splits or post your
-                own plan. On iPhone? Claim your username and join the iOS
-                waitlist.
-              </p>
             </div>
-            <div className={styles.storeActions}>
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.playBtn}
-              >
-                Get Sideby on Google Play
-              </a>
-              <Link href={IOS_WAITLIST_PATH} className={styles.waitlistBtn}>
-                Join iOS Waitlist
-              </Link>
+
+            <div ref={journalTrackRef} className={styles.carouselTrack}>
+              {posts.map((post, idx) => (
+                <motion.div
+                  key={post.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: Math.min(idx * 0.05, 0.25),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className={styles.editorialCard}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={post.image}
+                      alt={post.imageAlt}
+                      className={styles.editorialBg}
+                    />
+                    <div className={styles.editorialScrim} />
+
+                    <div className={styles.editorialTop}>
+                      <p className={styles.editorialQuote}>
+                        &ldquo;{post.metaDescription}&rdquo;
+                      </p>
+                    </div>
+
+                    <div className={styles.editorialBottom}>
+                      <span className={styles.editorialTag}>
+                        {post.primaryKeyword || post.type}
+                      </span>
+                      <h3 className={styles.editorialCardTitle}>
+                        {post.title}
+                      </h3>
+                      <span className={styles.editorialMeta}>
+                        {post.readingTimeMinutes} min read →
+                      </span>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Band 4: Garcy-inspired Split Store Showcase */}
+      <section className={styles.storeSection} aria-label="Download Sideby">
+        <div className={styles.inner}>
+          <div className={styles.storeSplit}>
+            <div className={styles.storePhotoCard}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/sideby-prism-banner.jpg"
+                alt="Sideby — better together"
+              />
+              <span className={styles.storePhotoBadge}>
+                Live on Google Play
+              </span>
+            </div>
+
+            <div className={styles.storeRightStack}>
+              <div className={styles.storeInfoCard}>
+                <dl className={styles.storeSpecGrid}>
+                  <dt className={styles.specK}>Android</dt>
+                  <dd className={styles.specV}>Available on Google Play</dd>
+                  <dt className={styles.specK}>iOS</dt>
+                  <dd className={styles.specV}>Pre-launch waitlist open</dd>
+                  <dt className={styles.specK}>Split Types</dt>
+                  <dd className={styles.specV}>Paid &amp; non-monetary</dd>
+                </dl>
+
+                <div>
+                  <h3>Better together, right now.</h3>
+                  <p>
+                    Download Sideby on Google Play to browse nearby splits or
+                    post your own plan. On iPhone? Claim your username on the
+                    waitlist.
+                  </p>
+                </div>
+
+                <div className={styles.storeActions}>
+                  <a
+                    href={PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.playBtn}
+                  >
+                    Get Sideby on Google Play
+                  </a>
+                  <Link href={IOS_WAITLIST_PATH} className={styles.waitlistBtn}>
+                    Join iOS Waitlist
+                  </Link>
+                </div>
+              </div>
+
+              <div className={styles.storeMarkCard}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/sideby-logo.png"
+                  alt="Sideby"
+                  className={styles.storeMarkLogo}
+                />
+                <span className={styles.storeMarkTag}>
+                  Side by better together
+                </span>
+              </div>
             </div>
           </div>
         </div>

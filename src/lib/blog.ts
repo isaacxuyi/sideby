@@ -49,6 +49,22 @@ const INTERNAL_LINK_TARGETS: Record<string, string> = {
     "best-apps-make-friends-similar-interests-split-expenses",
 };
 
+const EDITORIAL_COVERS: Record<string, string> = {
+  "guide-to-cost-sharing-activity-partners":
+    "/images/editorial/golden-walk.jpg",
+  "find-travel-buddy-split-costs": "/images/editorial/transit-blur.jpg",
+  "find-event-concert-hobby-partners": "/images/editorial/festival-crowd.jpg",
+  "group-buying-everyday-experiences-subscriptions":
+    "/images/editorial/cafe-drinks.jpg",
+  "best-apps-make-friends-similar-interests-split-expenses":
+    "/images/editorial/city-welcome.jpg",
+  "cost-sharing": "/images/editorial/forest-motion.jpg",
+};
+
+export function getBlogCoverImage(slug: string): string {
+  return EDITORIAL_COVERS[slug] ?? "/images/editorial/golden-walk.jpg";
+}
+
 function estimateReadingTime(markdown: string): number {
   const words = markdown.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
@@ -56,7 +72,7 @@ function estimateReadingTime(markdown: string): number {
 
 function normalizeDate(value: unknown): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
-  if (typeof value === "string") return value.slice(0, 10);
+  if (typeof value === "string" && value.trim()) return value.slice(0, 10);
   return "2026-12-09";
 }
 
@@ -64,7 +80,9 @@ function readAllRawPosts(): Array<{ meta: BlogPostMeta; body: string }> {
   if (!fs.existsSync(BLOG_DIR)) return [];
   const files = fs
     .readdirSync(BLOG_DIR)
-    .filter((file) => file.endsWith(".md") && file.toLowerCase() !== "readme.md");
+    .filter(
+      (file) => file.endsWith(".md") && file.toLowerCase() !== "readme.md"
+    );
 
   return files.map((file) => {
     const fullPath = path.join(BLOG_DIR, file);
@@ -98,7 +116,7 @@ function readAllRawPosts(): Array<{ meta: BlogPostMeta; body: string }> {
       image:
         typeof data.image === "string" && data.image.trim()
           ? data.image.trim()
-          : "/images/sideby-prism-banner.jpg",
+          : getBlogCoverImage(slug),
       imageAlt: String(
         data.imageAlt ?? "Sideby — share costs and experiences together"
       ),
@@ -122,34 +140,25 @@ function resolvePlaceholders(
       if (targetSlug && publishedSlugs.has(targetSlug)) {
         return `[${title}](/blog/${targetSlug})`;
       }
-      // README rule: leave unpublished spoke/pillar placeholders as plain text without brackets
       return title;
     }
   );
 
-  // Point generic Play Store / App Store markdown CTAs directly to Google Play
   return withInternalLinks.replace(
     /\[Download Sideby on the App Store or Google Play\]\(https:\/\/sideby\.org\)/gi,
     `[Get Sideby on Google Play](${PLAY_STORE_URL})`
   );
 }
 
-export function getBlogCoverImage(slug: string): string {
-  const altCovers = new Set([
-    "group-buying-everyday-experiences-subscriptions",
-    "find-travel-buddy-split-costs",
-    "cost-sharing",
-  ]);
-  return altCovers.has(slug)
-    ? "/images/sideby-feature-graphic.png"
-    : "/images/sideby-prism-banner.jpg";
-}
-
 export function getPublishedPosts(): BlogPostMeta[] {
   return readAllRawPosts()
     .map((entry) => entry.meta)
     .filter((post) => !post.draft)
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort((a, b) => {
+      if (a.type === "pillar" && b.type !== "pillar") return -1;
+      if (b.type === "pillar" && a.type !== "pillar") return 1;
+      return a.date < b.date ? 1 : -1;
+    });
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {

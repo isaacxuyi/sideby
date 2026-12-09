@@ -9,8 +9,13 @@ export default function Nav({ variant = "simple" }: NavProps) {
   if (variant === "home") {
     return (
       <nav className={styles.nav}>
-        <Link href="/" className={styles.logo}>
-          sideby
+        <Link href="/" className={styles.logo} aria-label="Sideby home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/sideby-logo.png"
+            alt="Sideby"
+            className={styles.logoImg}
+          />
         </Link>
         <div className={styles.navActions}>
           <Link href="/blog" className={styles.navLink}>
@@ -29,8 +34,13 @@ export default function Nav({ variant = "simple" }: NavProps) {
 
   return (
     <nav className={styles.navSimple}>
-      <Link href="/" className={styles.logoSimple}>
-        sideby
+      <Link href="/" className={styles.logoSimple} aria-label="Sideby home">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/sideby-logo.png"
+          alt="Sideby"
+          className={styles.logoImgSimple}
+        />
       </Link>
       <div className={styles.navActions}>
         <Link href="/blog" className={styles.navLink}>
