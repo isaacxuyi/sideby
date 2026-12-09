@@ -4,9 +4,14 @@ import Footer from "@/components/Footer";
 import HeroBackground from "@/components/HeroBackground";
 import FloatingChips from "@/components/FloatingChips";
 import ActiveUsersBadge from "@/components/ActiveUsersBadge";
+import HomeSections from "@/components/HomeSections";
+import { getPublishedPosts } from "@/lib/blog";
+import { PLAY_STORE_URL } from "@/lib/links";
 import styles from "./page.module.css";
 
 export default function HomePage() {
+  const posts = getPublishedPosts();
+
   return (
     <>
       <HeroBackground />
@@ -26,10 +31,20 @@ export default function HomePage() {
             </div>
 
             <div className={styles.heroCta}>
-              <Link href="/join" className={styles.startBtn}>
-                <span className={styles.startDot} />
-                Join Sideby
-              </Link>
+              <div className={styles.heroCtaActions}>
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.startBtn}
+                >
+                  <span className={styles.startDot} />
+                  Get on Google Play
+                </a>
+                <Link href="/join" className={styles.waitlistPill}>
+                  Join iOS waitlist →
+                </Link>
+              </div>
               <ActiveUsersBadge />
               <p>
                 Side by better together.
@@ -41,7 +56,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Footer variant="full" />
+      <HomeSections posts={posts} />
+
+      <Footer variant="full-solid" />
     </>
   );
 }

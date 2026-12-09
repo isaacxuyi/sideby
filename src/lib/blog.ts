@@ -1,0 +1,175 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { remark } from "remark";
+import remarkGfm from "remark-gfm";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
+import { PLAY_STORE_URL } from "./links";
+
+const BLOG_DIR = path.join(process.cwd(), "content", "blog");
+
+export type BlogFaq = {
+  q: string;
+  a: string;
+};
+
+export type BlogPostMeta = {
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  slug: string;
+  type: string;
+  primaryKeyword: string;
+  date: string;
+  draft: boolean;
+  image: string;
+  imageAlt: string;
+  readingTimeMinutes: number;
+  faq: BlogFaq[];
+};
+
+export type BlogPost = BlogPostMeta & {
+  contentHtml: string;
+  rawContent: string;
+};
+
+const INTERNAL_LINK_TARGETS: Record<string, string> = {
+  "the ultimate guide to cost sharing & finding activity partners in 2026":
+    "guide-to-cost-sharing-activity-partners",
+  "how to find a travel buddy to split costs safely":
+    "find-travel-buddy-split-costs",
+  "how to find event & hobby partners near you":
+    "find-event-concert-hobby-partners",
+  "7 everyday experiences & subscriptions you should split":
+    "group-buying-everyday-experiences-subscriptions",
+  "best apps to make friends with similar interests & split expenses":
+    "best-apps-make-friends-similar-interests-split-expenses",
+  "best apps to make friends with same interests & split expenses":
+    "best-apps-make-friends-similar-interests-split-expenses",
+};
+
+function estimateReadingTime(markdown: string): number {
+  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
+function normalizeDate(value: unknown): string {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  if (typeof value === "string") return value.slice(0, 10);
+  return "2026-12-09";
+}
+
+function readAllRawPosts(): Array<{ meta: BlogPostMeta; body: string }> {
+  if (!fs.existsSync(BLOG_DIR)) return [];
+  const files = fs
+    .readdirSync(BLOG_DIR)
+    .filter((file) => file.endsWith(".md") && file.toLowerCase() !== "readme.md");
+
+  return files.map((file) => {
+    const fullPath = path.join(BLOG_DIR, file);
+    const raw = fs.readFileSync(fullPath, "utf8");
+    const { data, content } = matter(raw);
+    const slug =
+      typeof data.slug === "string" && data.slug.trim()
+        ? data.slug.trim()
+        : file.replace(/\.md$/, "");
+
+    const faq: BlogFaq[] = Array.isArray(data.faq)
+      ? data.faq
+          .filter(
+            (item): item is { q: string; a: string } =>
+              Boolean(item) &&
+              typeof item.q === "string" &&
+              typeof item.a === "string"
+          )
+          .map((item) => ({ q: item.q, a: item.a }))
+      : [];
+
+    const meta: BlogPostMeta = {
+      title: String(data.title ?? slug),
+      metaTitle: String(data.metaTitle ?? data.title ?? slug),
+      metaDescription: String(data.metaDescription ?? ""),
+      slug,
+      type: String(data.type ?? "article"),
+      primaryKeyword: String(data.primaryKeyword ?? ""),
+      date: normalizeDate(data.date),
+      draft: Boolean(data.draft),
+      image:
+        typeof data.image === "string" && data.image.trim()
+          ? data.image.trim()
+          : "/images/sideby-prism-banner.jpg",
+      imageAlt: String(
+        data.imageAlt ?? "Sideby — share costs and experiences together"
+      ),
+      readingTimeMinutes: estimateReadingTime(content),
+      faq,
+    };
+
+    return { meta, body: content };
+  });
+}
+
+function resolvePlaceholders(
+  markdown: string,
+  publishedSlugs: Set<string>
+): string {
+  const withInternalLinks = markdown.replace(
+    /\[Internal Link:\s*([^\]]+)\]/gi,
+    (_match, rawTitle: string) => {
+      const title = rawTitle.trim();
+      const targetSlug = INTERNAL_LINK_TARGETS[title.toLowerCase()];
+      if (targetSlug && publishedSlugs.has(targetSlug)) {
+        return `[${title}](/blog/${targetSlug})`;
+      }
+      // README rule: leave unpublished spoke/pillar placeholders as plain text without brackets
+      return title;
+    }
+  );
+
+  // Point generic Play Store / App Store markdown CTAs directly to Google Play
+  return withInternalLinks.replace(
+    /\[Download Sideby on the App Store or Google Play\]\(https:\/\/sideby\.org\)/gi,
+    `[Get Sideby on Google Play](${PLAY_STORE_URL})`
+  );
+}
+
+export function getBlogCoverImage(slug: string): string {
+  const altCovers = new Set([
+    "group-buying-everyday-experiences-subscriptions",
+    "find-travel-buddy-split-costs",
+    "cost-sharing",
+  ]);
+  return altCovers.has(slug)
+    ? "/images/sideby-feature-graphic.png"
+    : "/images/sideby-prism-banner.jpg";
+}
+
+export function getPublishedPosts(): BlogPostMeta[] {
+  return readAllRawPosts()
+    .map((entry) => entry.meta)
+    .filter((post) => !post.draft)
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
+  const all = readAllRawPosts();
+  const publishedSlugs = new Set(
+    all.filter((p) => !p.meta.draft).map((p) => p.meta.slug)
+  );
+  const found = all.find((p) => p.meta.slug === slug && !p.meta.draft);
+  if (!found) return null;
+
+  const resolvedMarkdown = resolvePlaceholders(found.body, publishedSlugs);
+  const processed = await remark()
+    .use(remarkGfm)
+    .use(remarkRehype)
+    .use(rehypeStringify)
+    .process(resolvedMarkdown);
+
+  return {
+    ...found.meta,
+    rawContent: resolvedMarkdown,
+    contentHtml: processed.toString(),
+  };
+}

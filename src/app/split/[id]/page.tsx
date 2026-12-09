@@ -1,7 +1,10 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { OpenInApp } from "./OpenInApp";
 import styles from "./page.module.css";
+
+export const dynamic = "force-dynamic";
 
 type SplitPreview = {
   id: string;
@@ -18,7 +21,7 @@ type SplitPreview = {
   participant_count: number;
 };
 
-async function getSplit(id: string): Promise<SplitPreview | null> {
+const getSplit = cache(async (id: string): Promise<SplitPreview | null> => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("split_share_preview")
@@ -26,7 +29,7 @@ async function getSplit(id: string): Promise<SplitPreview | null> {
     .eq("id", id)
     .maybeSingle();
   return data as SplitPreview | null;
-}
+});
 
 function formatCost(split: SplitPreview): string | null {
   if (split.is_moneyless || !split.total_cost) return null;
@@ -54,6 +57,7 @@ export async function generateMetadata({
   }
 
   const cost = formatCost(split);
+  const thumbnailUrl = split.thumbnail_url?.trim() || null;
   const description = split.description?.trim()
     ? split.description
     : cost
@@ -67,14 +71,14 @@ export async function generateMetadata({
       title: `${split.item_title} — sideby`,
       description,
       url: `https://sideby.org/split/${split.id}`,
-      images: split.thumbnail_url ? [{ url: split.thumbnail_url }] : undefined,
+      images: thumbnailUrl ? [{ url: thumbnailUrl }] : undefined,
       type: "website",
     },
     twitter: {
-      card: split.thumbnail_url ? "summary_large_image" : "summary",
+      card: thumbnailUrl ? "summary_large_image" : "summary",
       title: `${split.item_title} — sideby`,
       description,
-      images: split.thumbnail_url ? [split.thumbnail_url] : undefined,
+      images: thumbnailUrl ? [thumbnailUrl] : undefined,
     },
   };
 }
@@ -86,8 +90,10 @@ export default async function SplitPage({
 }) {
   const { id } = await params;
   const split = await getSplit(id);
+  const isOpenSplit =
+    split && (split.status === "active" || split.status === "pending");
 
-  if (!split) {
+  if (!split || !isOpenSplit) {
     return (
       <main className={styles.main}>
         <div className={styles.card}>
@@ -102,6 +108,7 @@ export default async function SplitPage({
   }
 
   const cost = formatCost(split);
+  const thumbnailUrl = split.thumbnail_url?.trim() || null;
   const spotsLeft =
     split.max_participants != null
       ? Math.max(split.max_participants - split.participant_count, 0)
@@ -110,9 +117,13 @@ export default async function SplitPage({
   return (
     <main className={styles.main}>
       <div className={styles.card}>
-        {split.thumbnail_url && (
+        {thumbnailUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={split.thumbnail_url} alt="" className={styles.thumbnail} />
+          <img
+            src={thumbnailUrl}
+            alt={split.item_title}
+            className={styles.thumbnail}
+          />
         )}
         {split.category_tag && <span className={styles.tag}>{split.category_tag}</span>}
         <h1 className={styles.title}>{split.item_title}</h1>

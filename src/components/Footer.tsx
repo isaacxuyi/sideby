@@ -3,20 +3,23 @@ import styles from "./Footer.module.css";
 import CookieSettingsButton from "./CookieSettingsButton";
 
 type FooterProps = {
-  variant?: "full" | "simple";
+  variant?: "full" | "full-solid" | "simple";
 };
 
 const FOOTER_LINKS = [
   { href: "/about", label: "About" },
   { href: "/how-it-works", label: "How It Works" },
+  { href: "/blog", label: "Blog" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ];
 
 export default function Footer({ variant = "simple" }: FooterProps) {
-  if (variant === "full") {
+  if (variant === "full" || variant === "full-solid") {
     return (
-      <footer className={styles.footer}>
+      <footer
+        className={`${styles.footer} ${variant === "full-solid" ? styles.footerSolid : ""}`}
+      >
         <div className={styles.footerLogo}>sideby</div>
         <div className={styles.footerSocial}>
           <a

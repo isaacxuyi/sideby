@@ -1,0 +1,518 @@
+.sectionsRoot {
+  position: relative;
+  z-index: 4;
+}
+
+/* Smooth transition from the dark video hero onto the warm cream canvas */
+.heroBridge {
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 8, 6, 0) 0%,
+    rgba(11, 8, 6, 0.85) 55%,
+    var(--cream) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---- Band 1: A Day on Sideby (interactive timeline) ---- */
+.timelineSection {
+  background: var(--cream);
+  color: #120f0c;
+  padding: 64px 48px 88px;
+}
+
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(18, 15, 12, 0.55);
+  margin-bottom: 14px;
+}
+
+.sectionHeading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #120f0c;
+  margin-bottom: 48px;
+  max-width: 680px;
+}
+
+.timelineGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.timeRow {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.timeBig {
+  font-size: clamp(56px, 7vw, 88px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  color: #120f0c;
+}
+
+.stepCounter {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(18, 15, 12, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.momentBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #120f0c;
+  margin-bottom: 16px;
+}
+
+.momentTitle {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  color: #120f0c;
+}
+
+.momentBody {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(18, 15, 12, 0.72);
+  max-width: 440px;
+  margin-bottom: 24px;
+}
+
+.momentMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #120f0c;
+  background: rgba(18, 15, 12, 0.06);
+  padding: 8px 14px;
+  border-radius: 100px;
+}
+
+.mediaCard {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #140f0b;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 28px 60px rgba(18, 15, 12, 0.14);
+}
+
+.mediaImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mediaCaption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #120f0c;
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.mediaDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.scrubber {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.scrubberBtn {
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scrubberTrack {
+  height: 5px;
+  border-radius: 100px;
+  background: rgba(18, 15, 12, 0.12);
+  overflow: hidden;
+}
+
+.scrubberFill {
+  height: 100%;
+  width: 0%;
+  border-radius: 100px;
+  background: #120f0c;
+  transition: width 0.3s ease;
+}
+
+.scrubberBtnActive .scrubberFill {
+  width: 100%;
+}
+
+.scrubberLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(18, 15, 12, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.scrubberBtnActive .scrubberLabel {
+  color: #120f0c;
+}
+
+/* ---- Band 2: Color-Coded Bento Grid ---- */
+.bentoSection {
+  background: var(--cream);
+  color: #120f0c;
+  padding: 24px 48px 96px;
+}
+
+.bentoHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.bentoHeader .sectionHeading {
+  margin-bottom: 0;
+}
+
+.bentoHint {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(18, 15, 12, 0.62);
+  max-width: 260px;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bentoTile {
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  text-align: left;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.bentoTile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(18, 15, 12, 0.12);
+}
+
+.bentoTileActive {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+  min-height: 260px;
+}
+
+.bentoContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.bentoNum {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.bentoTitle {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.bentoDesc {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.84;
+}
+
+.bentoPill {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 100px;
+  border: 1px solid currentColor;
+  opacity: 0.8;
+}
+
+.bentoMedia {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(18, 15, 12, 0.08);
+  min-height: 200px;
+}
+
+.bentoMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* ---- Band 3: Blog & Google Play Strip (dark band before footer) ---- */
+.journalSection {
+  background: #100c09;
+  color: #fff;
+  padding: 84px 48px 56px;
+}
+
+.journalTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.journalEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber-3);
+  margin-bottom: 10px;
+}
+
+.journalTitle {
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.journalAllLink {
+  font-size: 14px;
+  font-weight: 700;
+  color: #a7e46b;
+  padding: 10px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(167, 228, 107, 0.35);
+  transition: background 0.15s;
+}
+
+.journalAllLink:hover {
+  background: rgba(167, 228, 107, 0.1);
+}
+
+.journalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.journalCard {
+  background: #17120e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.journalCard:hover {
+  border-color: rgba(224, 139, 56, 0.45);
+  transform: translateY(-2px);
+}
+
+.journalMeta {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.journalCard h3 {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.journalCard p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  flex: 1;
+}
+
+.journalRead {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber-3);
+}
+
+.storeBanner {
+  background: linear-gradient(125deg, #1b140f 0%, #102016 100%);
+  border: 1px solid rgba(167, 228, 107, 0.25);
+  border-radius: 24px;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.storeBanner h3 {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.storeBanner p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 520px;
+}
+
+.storeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.playBtn {
+  background: #a7e46b;
+  color: #0b0806;
+  padding: 14px 24px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+.playBtn:hover {
+  transform: translateY(-1px);
+}
+
+.waitlistBtn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .timelineGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .bentoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bentoTileActive {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .timelineSection,
+  .bentoSection,
+  .journalSection {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .scrubber {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bentoTileActive {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .journalGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .storeBanner {
+    padding: 26px 22px;
+  }
+}

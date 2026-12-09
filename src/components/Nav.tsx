@@ -13,6 +13,9 @@ export default function Nav({ variant = "simple" }: NavProps) {
           sideby
         </Link>
         <div className={styles.navActions}>
+          <Link href="/blog" className={styles.navLink}>
+            Blog
+          </Link>
           <Link href="/login" className={styles.btnGhost}>
             Log in
           </Link>
@@ -30,6 +33,9 @@ export default function Nav({ variant = "simple" }: NavProps) {
         sideby
       </Link>
       <div className={styles.navActions}>
+        <Link href="/blog" className={styles.navLink}>
+          Blog
+        </Link>
         <Link href="/" className={styles.btnWhiteSimple}>
           Home
         </Link>
