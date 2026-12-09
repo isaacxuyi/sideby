@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useState } from "react";
 import styles from "./FloatingChips.module.css";
 
 type Chip = {
@@ -22,27 +21,17 @@ const CHIPS: Chip[] = [
   // top band
   { who: "Sofie", text: "Going to the airport at 6am", top: "15%", left: "6%", delay: 0, duration: 7.5, hideOnMobile: true },
   { who: "Yelena", text: "Splitting the Airbnb 3 ways", top: "25%", left: "30%", delay: 0.9, duration: 8.5, hideOnMobile: true },
-  { who: "Isaac", text: "Let's split a ride", top: "14%", left: "54%", delay: 1.8, duration: 7, mobile: { top: "15%", right: "20px" } },
+  { who: "Isaac", text: "Let's split a ride", top: "14%", left: "54%", delay: 1.8, duration: 7, mobile: { top: "14%", right: "16px" } },
   { who: "Stan", text: "Concert tickets, 4 of us", top: "26%", left: "74%", delay: 2.7, duration: 9, hideOnMobile: true },
   // bottom band
-  { who: "Martin", text: "Drinks tonight? Split the tab", top: "80%", left: "4%", delay: 3.6, duration: 8, mobile: { top: "27%", left: "20px" } },
+  { who: "Martin", text: "Drinks tonight? Split the tab", top: "80%", left: "4%", delay: 3.6, duration: 8, mobile: { top: "24%", left: "16px" } },
   { who: "Divine", text: "Anyone want to share a subscription?", top: "85%", left: "34%", delay: 4.5, duration: 9.5, hideOnMobile: true },
   { who: "Ellie", text: "Who's in for movie night?", top: "79%", left: "66%", delay: 5.4, duration: 8, hideOnMobile: true },
 ];
 
 export default function FloatingChips() {
-  // The layer is fixed, so fade it out once the visitor scrolls past the hero
-  // instead of letting chips float over the footer / other sections.
-  const [past, setPast] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.5);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <div className={`${styles.layer} ${past ? styles.layerHidden : ""}`} aria-hidden="true">
+    <div className={styles.layer} aria-hidden="true">
       {CHIPS.map((c) => (
         <div
           key={c.text}

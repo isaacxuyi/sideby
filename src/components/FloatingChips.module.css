@@ -1,15 +1,10 @@
-/* Sits above the video + scrim, below the hero copy (heroBody is z-index 4). */
+/* Anchored inside .hero so chips never drift over scrolled sections on mobile. */
 .layer {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   overflow: hidden;
-  transition: opacity 0.5s ease;
-}
-
-.layerHidden {
-  opacity: 0;
 }
 
 .chip {
@@ -119,18 +114,32 @@
   }
 
   .float {
-    max-width: min(240px, calc(100vw - 40px));
-    padding: 8px 14px 8px 8px;
+    max-width: min(225px, calc(100vw - 32px));
+    padding: 7px 14px 7px 7px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.74);
+    box-shadow: 0 8px 22px rgba(20, 12, 4, 0.18);
+    gap: 9px;
   }
 
   .avatar {
-    width: 30px;
-    height: 30px;
-    font-size: 13px;
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .meta {
+    font-size: 11px;
   }
 
   .text {
-    font-size: 13px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 620px) {
+  .layer {
+    display: none;
   }
 }
 

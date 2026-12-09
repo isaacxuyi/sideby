@@ -38,8 +38,8 @@ const MOMENTS: Moment[] = [
     title: "Team plans without the waste.",
     body: "Multi-seat AI, design, and creative tools are priced for teams. Fill the spare seat on a compliant duo or team tier with clear monthly terms.",
     savingLabel: "2–4 seats · clear monthly split",
-    image: "/images/sideby-feature-graphic.png",
-    imageAlt: "Sideby subscription and group sharing graphic",
+    image: "/images/editorial/team-subscriptions-blur.jpg",
+    imageAlt: "People walking together with coffee and phone in directional motion blur",
     caption: "13:00 · Seat claimed",
   },
   {
@@ -370,6 +370,7 @@ export default function HomeSections({ posts }: { posts: BlogPostMeta[] }) {
               {posts.map((post, idx) => (
                 <motion.div
                   key={post.slug}
+                  className={styles.carouselItem}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -399,7 +400,7 @@ export default function HomeSections({ posts }: { posts: BlogPostMeta[] }) {
 
                     <div className={styles.editorialBottom}>
                       <span className={styles.editorialTag}>
-                        {post.primaryKeyword || post.type}
+                        {post.categoryLabel}
                       </span>
                       <h3 className={styles.editorialCardTitle}>
                         {post.title}

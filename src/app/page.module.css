@@ -6,11 +6,12 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .heroBody {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   flex: 1;
   display: flex;
   align-items: center;
@@ -120,28 +121,28 @@
 
 @media (max-width: 900px) {
   /* Pin the copy to the bottom so the footage + chips own the top half,
-     like the desktop composition, and the text sits on the darker scrim. */
+     like the desktop composition, and the text sits on the subtle scrim. */
   .heroBody {
-    padding: 0 20px;
+    padding: 16px 20px 0;
     align-items: flex-end;
   }
 
   .heroGrid {
     flex-direction: column;
     align-items: flex-start;
-    gap: 24px;
-    padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
+    gap: 18px;
+    padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
   }
 
   .heroCopy h1 {
-    font-size: clamp(36px, 10.5vw, 52px);
+    font-size: clamp(32px, 9vw, 48px);
   }
 
   .heroCta {
     align-items: flex-start;
     text-align: left;
     width: 100%;
-    gap: 14px;
+    gap: 12px;
   }
 
   .heroCtaActions {
@@ -150,6 +151,7 @@
 
   .heroCta p {
     max-width: 34ch;
+    color: rgba(255, 255, 255, 0.94);
   }
 }
 
@@ -159,6 +161,6 @@
     width: 100%;
     justify-content: center;
     text-align: center;
-    padding: 16px 24px;
+    padding: 13px 20px;
   }
 }

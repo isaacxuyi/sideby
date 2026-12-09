@@ -203,6 +203,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
             {filtered.map((post, idx) => (
               <motion.div
                 key={post.slug}
+                className={styles.carouselItem}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -232,12 +233,12 @@ export default function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
 
                   <div className={styles.portraitBottom}>
                     <span className={styles.portraitTag}>
-                      {post.primaryKeyword || post.type}
+                      {post.categoryLabel}
                     </span>
                     <h3 className={styles.portraitTitle}>{post.title}</h3>
                     <span className={styles.portraitMeta}>
                       {formatDate(post.date)} · {post.readingTimeMinutes} min
-                      read
+                      read →
                     </span>
                   </div>
                 </Link>

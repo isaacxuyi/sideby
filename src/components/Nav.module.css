@@ -20,7 +20,7 @@
 }
 
 .logoImg {
-  height: 30px;
+  height: 37px;
   width: auto;
   display: block;
 }
@@ -30,7 +30,7 @@
 }
 
 .logoImgSimple {
-  height: 26px;
+  height: 32px;
   width: auto;
   display: block;
 }
@@ -108,21 +108,30 @@
 }
 
 @media (max-width: 480px) {
-  .nav {
-    padding: 16px 20px;
+  .nav,
+  .navSimple {
+    padding: 14px 16px;
   }
 
-  .logoImg {
-    height: 24px;
+  .logoImg,
+  .logoImgSimple {
+    height: 29px;
   }
 
   .navActions {
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .navLink {
+    padding: 6px 6px;
+    font-size: 13px;
   }
 
   .btnGhost,
-  .btnWhite {
-    padding: 9px 16px;
-    font-size: 13px;
+  .btnWhite,
+  .btnWhiteSimple {
+    padding: 8px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
   }
 }

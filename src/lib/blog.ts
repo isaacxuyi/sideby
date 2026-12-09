@@ -20,6 +20,7 @@ export type BlogPostMeta = {
   metaDescription: string;
   slug: string;
   type: string;
+  categoryLabel: string;
   primaryKeyword: string;
   date: string;
   draft: boolean;
@@ -59,6 +60,15 @@ const EDITORIAL_COVERS: Record<string, string> = {
   "best-apps-make-friends-similar-interests-split-expenses":
     "/images/editorial/city-welcome.jpg",
   "cost-sharing": "/images/editorial/forest-motion.jpg",
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  "guide-to-cost-sharing-activity-partners": "Core Guide",
+  "find-travel-buddy-split-costs": "Travel",
+  "find-event-concert-hobby-partners": "Events & Hobbies",
+  "group-buying-everyday-experiences-subscriptions": "Group Buying",
+  "best-apps-make-friends-similar-interests-split-expenses": "App Guide",
+  "cost-sharing": "Cost Sharing",
 };
 
 export function getBlogCoverImage(slug: string): string {
@@ -110,6 +120,7 @@ function readAllRawPosts(): Array<{ meta: BlogPostMeta; body: string }> {
       metaDescription: String(data.metaDescription ?? ""),
       slug,
       type: String(data.type ?? "article"),
+      categoryLabel: CATEGORY_LABELS[slug] ?? "Guide",
       primaryKeyword: String(data.primaryKeyword ?? ""),
       date: normalizeDate(data.date),
       draft: Boolean(data.draft),

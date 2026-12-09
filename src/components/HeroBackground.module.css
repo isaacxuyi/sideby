@@ -46,30 +46,29 @@
   z-index: -1;
   /* Middle ground: footage stays vivid, but there's enough shade behind the
      nav (top), headline (left) and footer (bottom) for white text. */
-  background: linear-gradient(to bottom, rgba(14, 9, 5, 0.4) 0%, rgba(14, 9, 5, 0) 20%),
+  background: linear-gradient(to bottom, rgba(14, 9, 5, 0.36) 0%, rgba(14, 9, 5, 0) 20%),
     linear-gradient(
       to right,
-      rgba(14, 9, 5, 0.55) 0%,
-      rgba(14, 9, 5, 0.25) 55%,
-      rgba(14, 9, 5, 0.12) 100%
+      rgba(14, 9, 5, 0.5) 0%,
+      rgba(14, 9, 5, 0.22) 55%,
+      rgba(14, 9, 5, 0.1) 100%
     ),
-    linear-gradient(to top, rgba(14, 9, 5, 0.55) 0%, rgba(14, 9, 5, 0) 38%);
+    linear-gradient(to top, rgba(14, 9, 5, 0.42) 0%, rgba(14, 9, 5, 0) 36%);
 }
 
-/* Portrait phones: the copy stacks at the bottom across the full width, so
-   shade top (nav) and bottom (headline + CTA) instead of left-to-right. */
+/* Portrait phones: gentle top & bottom shade without muddy black vignette. */
 @media (max-width: 900px) {
   .bgVideoActive {
     opacity: 1;
   }
 
   .siteScrim {
-    background: linear-gradient(to bottom, rgba(14, 9, 5, 0.5) 0%, rgba(14, 9, 5, 0) 22%),
+    background: linear-gradient(to bottom, rgba(14, 9, 5, 0.42) 0%, rgba(14, 9, 5, 0) 20%),
       linear-gradient(
         to top,
-        rgba(14, 9, 5, 0.85) 0%,
-        rgba(14, 9, 5, 0.6) 35%,
-        rgba(14, 9, 5, 0) 62%
+        rgba(14, 9, 5, 0.56) 0%,
+        rgba(14, 9, 5, 0.3) 34%,
+        rgba(14, 9, 5, 0) 58%
       );
   }
 }

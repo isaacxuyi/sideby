@@ -122,7 +122,7 @@
 }
 
 .brandLogo {
-  height: 24px;
+  height: 30px;
   width: auto;
   display: block;
 }
@@ -399,7 +399,12 @@
 
 @media (max-width: 600px) {
   .container {
-    padding: 24px 20px 64px;
+    padding: 20px 18px 56px;
+  }
+
+  .metaTable {
+    grid-template-columns: 90px 1fr;
+    column-gap: 10px;
   }
 
   .specPanel,

@@ -15,9 +15,9 @@ export default function HomePage() {
   return (
     <>
       <HeroBackground />
-      <FloatingChips />
 
       <section className={styles.hero}>
+        <FloatingChips />
         <Nav variant="home" />
 
         <div className={styles.heroBody}>

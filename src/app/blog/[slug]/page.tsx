@@ -249,7 +249,7 @@ export default async function BlogPostPage({
                   <div className={styles.relatedScrim} />
                   <div className={styles.relatedTop}>
                     <span className={styles.relatedTag}>
-                      {other.primaryKeyword || other.type}
+                      {other.categoryLabel}
                     </span>
                   </div>
                   <div className={styles.relatedBottom}>
